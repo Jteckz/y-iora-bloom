@@ -20,8 +20,9 @@ export function CustomCursor() {
     setActive(true);
     document.documentElement.classList.add("yiora-cursor");
 
-    let x = window.innerWidth / 2;
-    let y = window.innerHeight / 2;
+    /* Parked off-screen until the pointer first moves. */
+    let x = -100;
+    let y = -100;
     let hx = x;
     let hy = y;
     let raf = 0;

@@ -1,99 +1,101 @@
-import imageAbout from "@/assets/imageAbout.png";
-import { Reveal } from "./Reveal";
+import { useEffect, useRef } from "react";
+import { Link } from "@tanstack/react-router";
+import founder from "@/assets/founder.webp";
 
-const TIMELINE = [
+const STORY = [
   {
-    year: "2026",
-    title: "Where It All Began",
+    when: "2026",
+    title: "Where it all began",
     body: "Y'IORA began with a vision: to create a space where women could grow, connect, and become all they were created to be.",
   },
   {
-    year: "The idea",
+    when: "The idea",
     title: "Fun, affordable, meaningful",
-    body: "We refused the choice between beautiful and reachable. Every gathering is designed to feel rare — and still be within reach.",
+    body: "We refused the choice between beautiful and reachable. Every gathering is designed to feel rare, and still be within reach.",
   },
   {
-    year: "The belief",
+    when: "The belief",
     title: "Women lifting women",
     body: "When women empower one another we build a rooted, supportive network that accelerates growth and celebrates shared experience.",
   },
   {
-    year: "Now",
+    when: "Now",
     title: "A living community",
-    body: "Brunches, retreats, movement mornings and late candlelit dinners — a rhythm of belonging you can plan your year around.",
+    body: "Brunches, retreats, movement mornings and late candlelit dinners: a rhythm of belonging you can plan your year around.",
   },
 ];
 
 export function About() {
+  const stem = useRef<HTMLOListElement>(null);
+
+  /* The stem grows with the reader; each bud opens as the stem reaches it. */
+  useEffect(() => {
+    const el = stem.current;
+    if (!el || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const items = Array.from(el.children) as HTMLElement[];
+    let raf = 0;
+    const paint = () => {
+      const r = el.getBoundingClientRect();
+      const reach = window.innerHeight * 0.72 - r.top;
+      el.style.setProperty("--grow", Math.min(1, Math.max(0, reach / r.height)).toFixed(4));
+      items.forEach((li) => li.style.setProperty("--bud", li.offsetTop + 40 < reach ? "1" : "0"));
+    };
+    const onScroll = () => {
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(paint);
+    };
+    paint();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+      cancelAnimationFrame(raf);
+    };
+  }, []);
+
   return (
-    <section
-      id="about"
-      className="relative scroll-mt-20 overflow-hidden bg-background py-16 sm:py-24"
-    >
-      <div
-        aria-hidden
-        className="blob absolute -top-24 -left-40 h-[420px] w-[420px] bg-blush opacity-70 blur-3xl sm:-top-32 sm:-left-48"
-      />
-
-      <div className="relative mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-10">
-          <Reveal className="lg:col-span-5 lg:sticky lg:top-28 lg:self-start">
-            <p className="text-xs tracking-[0.28em] uppercase text-rose">Our story</p>
-            <h2 className="mt-4 font-display text-[clamp(2rem,5vw,3.6rem)] leading-[1.02] font-bold text-cocoa text-balance">
-              We believe life is
-              <span className="italic text-gradient-warm"> better witnessed</span> together.
-            </h2>
-            <p className="mt-5 max-w-md text-foreground/75 sm:text-base">
-              Y&apos;IORA is a lifestyle organisation curating events dedicated to fun, affordable
-              and meaningful experiences that bring people together — connecting, building
-              friendships, staying active, and creating unforgettable memories.
-            </p>
-
-            <div className="relative mt-8 w-full max-w-[340px]">
-              <img
-                src={imageAbout}
-                alt="Rabya — CEO and Founder of Y'IORA"
-                loading="lazy"
-                width={1275}
-                height={1452}
-                className="relative w-full aspect-[7:8] object-cover rounded-[1rem]"
-              />
-            </div>
-            <p className="mt-2 w-full max-w-[340px] text-center text-xs italic text-foreground/50">
-              CEO &amp; FOUNDER OF Y&apos;IORA&nbsp;&nbsp;Rabya
-            </p>
-          </Reveal>
-
-          <ol className="lg:col-span-7 space-y-6 lg:pt-8">
-            {TIMELINE.map((item, i) => (
-              <Reveal
-                as="li"
-                key={item.title}
-                delay={i * 90}
-                className="group relative grid grid-cols-[auto_minmax(0,1fr)] gap-x-4 pb-8 last:pb-0 sm:gap-x-6 sm:pb-10"
-              >
-                <div className="flex flex-col items-center pt-2">
-                  <span className="h-3.5 w-3.5 rounded-full bg-rose ring-4 ring-blush transition-all duration-500 group-hover:scale-125 group-hover:bg-berry flex-shrink-0" />
-                  <span className="mt-2 w-px flex-1 bg-gradient-to-b from-petal to-transparent min-h-[40px]" />
-                </div>
-                <div
-                  className={`hover-lift min-w-0 rounded-2xl border border-border/70 bg-card p-4 sm:p-6 ${
-                    i % 2 === 1 ? "lg:ml-6" : ""
-                  }`}
-                >
-                  <p className="text-xs tracking-[0.22em] uppercase text-clay">{item.year}</p>
-                  <h3 className="mt-1 font-display text-lg font-bold text-cocoa sm:text-xl">
-                    {item.title}
-                  </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-foreground/75 sm:text-base">
-                    {item.body}
-                  </p>
-                </div>
-              </Reveal>
-            ))}
-          </ol>
+    <>
+      <section className="story-head">
+        <div className="story-text">
+          <h1 className="display">We believe life is better witnessed together.</h1>
+          <p className="lede">
+            Y&rsquo;IORA is a lifestyle organisation curating fun, affordable and meaningful events
+            that bring people together: connecting, building friendships, staying active, and
+            creating unforgettable memories.
+          </p>
         </div>
-      </div>
-    </section>
+        <figure>
+          <div className="petal-photo">
+            <img src={founder} alt="Rabya, seated and smiling, in a grey patterned scarf" />
+          </div>
+          <figcaption>Rabya, founder and CEO</figcaption>
+        </figure>
+      </section>
+
+      <section className="stem" aria-label="How Y'IORA grew">
+        <ol ref={stem}>
+          {STORY.map((s) => (
+            <li key={s.title}>
+              <span aria-hidden className="bud">
+                <i />
+                <i />
+                <i />
+                <i />
+                <i />
+              </span>
+              <div>
+                <p className="stem-when">{s.when}</p>
+                <h2>{s.title}</h2>
+                <p>{s.body}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+        <Link to="/join" className="btn btn--ink">
+          Join the circle
+        </Link>
+      </section>
+    </>
   );
 }

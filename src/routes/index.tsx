@@ -1,6 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { SiteShell } from "@/components/yiora/SiteShell";
 import { Hero } from "@/components/yiora/Hero";
+import { Doors, FounderTeaser, Rule } from "@/components/yiora/HomeSections";
+import { JoinCircle } from "@/components/yiora/JoinCircle";
 
 const TITLE = "Y'IORA — Curated Lifestyle Events for Women";
 const DESCRIPTION =
@@ -36,6 +38,10 @@ function Index() {
   return (
     <SiteShell>
       <Hero />
+      <Doors />
+      <Rule />
+      <FounderTeaser />
+      <JoinCircle />
     </SiteShell>
   );
 }
